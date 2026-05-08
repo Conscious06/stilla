@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Privacy — Stilla</title>
+  <meta name="description" content="Stilla collects nothing. Your photos stay on your phone." />
+  <meta name="theme-color" content="#080808" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --black: #080808;
+      --white: #f2f0eb;
+      --gray-1: #1e1e1e;
+      --gray-3: #555555;
+      --gray-4: #888888;
+      --ember: #e8623a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--black);
+      color: var(--white);
+      font-family: "DM Mono", ui-monospace, monospace;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    nav .brand {
+      font-family: "DM Serif Display", serif;
+      font-size: 18px;
+      letter-spacing: 0.18em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    nav .back {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--gray-4);
+      opacity: 0.7;
+      text-decoration: none;
+      transition: opacity 160ms ease;
+    }
+
+    nav .back:hover { opacity: 1; color: var(--white); }
+
+    main {
+      flex: 1;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 32px 64px;
+    }
+
+    h1 {
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(36px, 7vw, 56px);
+      line-height: 1.05;
+      color: var(--white);
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      color: var(--gray-3);
+      margin-bottom: 18px;
+    }
+
+    .updated {
+      margin-top: 12px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--gray-3);
+    }
+
+    .lede {
+      margin-top: 48px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--white);
+      opacity: 0.86;
+      letter-spacing: 0.01em;
+    }
+
+    section {
+      margin-top: 48px;
+    }
+
+    h2 {
+      font-family: "DM Serif Display", serif;
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
+    }
+
+    p, li {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--gray-4);
+      letter-spacing: 0.02em;
+    }
+
+    p + p { margin-top: 12px; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+
+    li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    li::before {
+      content: "·";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      color: var(--gray-3);
+    }
+
+    li + li { margin-top: 8px; }
+
+    em {
+      color: var(--white);
+      opacity: 0.92;
+      font-style: normal;
+    }
+
+    a.link {
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gray-3);
+      padding-bottom: 1px;
+      transition: border-color 160ms ease;
+    }
+
+    a.link:hover { border-color: var(--white); }
+
+    .divider {
+      height: 1px;
+      background: var(--gray-1);
+      margin: 56px 0;
+    }
+
+    footer {
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--gray-3);
+    }
+
+    footer a {
+      color: var(--gray-4);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 160ms ease;
+    }
+
+    footer a:hover { opacity: 1; color: var(--white); }
+    footer span { opacity: 0.4; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./index.html" class="brand">STILLA</a>
+    <a href="./index.html" class="back">← BACK</a>
+  </nav>
+
+  <main>
+    <p class="eyebrow">PRIVACY</p>
+    <h1>Stilla collects nothing.</h1>
+    <p class="updated">LAST UPDATED · 8 MAY 2026</p>
+
+    <p class="lede">
+      Stilla is a local app. Your photos never leave your phone, and we never see them.
+      No analytics, no tracking, no servers, no accounts.
+    </p>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>What we collect</h2>
+      <p>
+        <em>Nothing.</em> Stilla does not collect, store, or transmit any
+        personal data. There are no analytics SDKs, no advertising
+        identifiers, no crash reporting services that send your data anywhere.
+      </p>
+    </section>
+
+    <section>
+      <h2>What permissions we ask for</h2>
+      <ul>
+        <li>
+          <em>Photo Library access</em> — required so Stilla can show your photos
+          and move the ones you choose to the system Recently Deleted album.
+          The access stays on-device. Photos are read by Apple's
+          <code>PHAsset</code> APIs and never sent to any server.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Where your data lives</h2>
+      <p>
+        On your phone. Stilla saves only one local preference: whether you've
+        unlocked the one-time purchase. This is stored in
+        <code>UserDefaults</code> on your device. Nothing is uploaded.
+      </p>
+      <p>
+        Photo selections, ritual history, and any choices you make exist only
+        for the duration of the current ritual and are discarded when the
+        session ends.
+      </p>
+    </section>
+
+    <section>
+      <h2>Apple's role</h2>
+      <p>
+        Purchases are processed by Apple through StoreKit. Stilla never sees
+        your payment details. Apple's privacy policy applies to the purchase
+        flow:
+        <a class="link" href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>
+        Stilla is not directed at children under 13. Because we collect no data
+        at all, there is nothing to delete or correct.
+      </p>
+    </section>
+
+    <section>
+      <h2>Changes to this policy</h2>
+      <p>
+        If anything changes — for example, if Stilla ever adds a feature that
+        requires data leaving your phone — we will update this page and the
+        date above before that feature ships.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./index.html">home</a>
+    <span>·</span>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">terms</a>
+  </footer>
+</body>
+</html>

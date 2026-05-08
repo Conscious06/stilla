@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Stilla — keep what matters</title>
+  <meta name="description" content="A weekly ritual to clean your photos. Mindfully." />
+  <meta name="theme-color" content="#080808" />
+
+  <meta property="og:title" content="Stilla — keep what matters" />
+  <meta property="og:description" content="A weekly ritual to clean your photos. Mindfully." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --black: #080808;
+      --white: #f2f0eb;
+      --gray-1: #1e1e1e;
+      --gray-3: #555555;
+      --gray-4: #888888;
+      --ember: #e8623a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--black);
+      color: var(--white);
+      font-family: "DM Mono", ui-monospace, monospace;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .stack {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      z-index: 0;
+    }
+
+    .stack__cards {
+      position: relative;
+      width: min(72vw, 320px);
+      aspect-ratio: 0.78;
+    }
+
+    .stack__card {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(42,42,42,0.6), rgba(30,30,30,0.4));
+      border: 0.6px solid rgba(242,240,235,0.05);
+      filter: blur(0.4px);
+    }
+
+    .stack__card--3 { transform: rotate(-6deg) translate(-22px, -34px) scale(0.9); opacity: 0.06; }
+    .stack__card--2 { transform: rotate(5deg)  translate(18px, -18px) scale(0.94); opacity: 0.09; }
+    .stack__card--1 { transform: rotate(-2deg) translate(-6px, 0)     scale(0.98); opacity: 0.13; }
+    .stack__card--0 { transform: rotate(3deg)  translate(8px, 14px);              opacity: 0.16; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .wordmark {
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(54px, 11vw, 96px);
+      letter-spacing: 0.12em;
+      line-height: 1;
+    }
+
+    .tagline {
+      margin-top: 14px;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--gray-4);
+      opacity: 0.78;
+    }
+
+    .description {
+      margin-top: 56px;
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--gray-4);
+      letter-spacing: 0.02em;
+    }
+
+    .description em {
+      color: var(--white);
+      opacity: 0.86;
+      font-style: normal;
+    }
+
+    .app-store {
+      margin-top: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 24px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      font-weight: 400;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: opacity 160ms ease;
+    }
+
+    .app-store:hover { opacity: 0.86; }
+    .app-store:active { transform: scale(0.985); }
+
+    .app-store__sub {
+      font-family: "DM Serif Display", serif;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--gray-3);
+    }
+
+    footer a {
+      color: var(--gray-4);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 160ms ease;
+    }
+
+    footer a:hover { opacity: 1; color: var(--white); }
+    footer span { opacity: 0.4; }
+
+    .breath-dot {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      z-index: 0;
+    }
+
+    .breath-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(200, 240, 224, 0.18);
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .breath-dot::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stack" aria-hidden="true">
+    <div class="stack__cards">
+      <div class="stack__card stack__card--3"></div>
+      <div class="stack__card stack__card--2"></div>
+      <div class="stack__card stack__card--1"></div>
+      <div class="stack__card stack__card--0"></div>
+    </div>
+  </div>
+
+  <main>
+    <h1 class="wordmark">STILLA</h1>
+    <p class="tagline">KEEP WHAT MATTERS</p>
+
+    <p class="description">
+      A <em>weekly ritual</em> to clean your photos.
+      <br />
+      No accounts. No clouds. No tracking.
+      <br />
+      Just you, your phone, and a quiet breath.
+    </p>
+
+    <a class="app-store" href="#" aria-label="Coming soon to the App Store">
+      <span>COMING SOON</span>
+      <span class="app-store__sub">·</span>
+      <span>APP STORE</span>
+    </a>
+  </main>
+
+  <footer>
+    <a href="./privacy.html">privacy</a>
+    <span>·</span>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">terms</a>
+  </footer>
+</body>
+</html>
